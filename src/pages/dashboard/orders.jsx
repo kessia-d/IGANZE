@@ -1,4 +1,4 @@
-export default function Order(){ 
+export default function Orders(){ 
     return(
         <div className="justify-center">
             <h2 className="text-xl text-blue-400">

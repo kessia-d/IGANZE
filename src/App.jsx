@@ -1,27 +1,31 @@
 import LandingPage from './pages/landingPage'
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import Login from './pages/login';
-import Signup from './pages/signup';
+import Register from './pages/register';
 import Dashboard from './pages/dashboard';
-import Profile from './pages/profile';
-import Settings from './pages/settings';
-import About from './pages/about';
-import Contact from './pages/contact';
-import Help from './pages/help';
+import Product from './pages/dashboard/product';
+import Users from './pages/dashboard/users';
+import Shops from "./pages/dashboard/shops";
+
+import Notifications from './pages/dashboard/notifications';
+import Settings from './pages/dashboard/settings';
+import Orders from './pages/dashboard/orders';
+
 function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<Signup />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/profile" element={<Profile />} />
-        <Route path="/settings" element={<Settings />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/help" element={<Help />} />
-
+        <Route path="/register" element={<Register />} />
+             <Route path="/dashboard" element={<Dashboard />} />
+        <Route index element={<Navigate to="/users" />} />
+        <Route path="orders" element={<Orders />} />
+        <Route path='product' element={<Product/>}/>
+        <Route path='users' element={<Users/>}/>
+        <Route path='shops' element={<Shops/>}/>
+        <Route path='notifications' element={<Notifications/>}/>
+        <Route path='settings' element={<Settings/>}/>
       </Routes>
     </BrowserRouter>
   );
